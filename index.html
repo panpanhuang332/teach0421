@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CISG 聯合國國際貨物銷售合同公約 — 45 分鐘課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1A2F;
+  --ink-deep:#050E1F;
+  --paper:#F6F1E7;
+  --paper-soft:#EFE8D8;
+  --paper-warm:#FAF5EA;
+  --amber:#B8651B;
+  --amber-soft:#D98B35;
+  --amber-pale:#E8C987;
+  --rule:#3B2D1C;
+  --muted:#6B5E4B;
+  --danger:#8E2A2A;
+  --success:#2C5F2D;
+  --line:#C8BFA8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Noto Sans TC","Inter",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 1200px 600px at 80% -5%, rgba(184,101,27,0.08), transparent 60%),
+    radial-gradient(ellipse 1000px 800px at 0% 40%, rgba(10,26,47,0.04), transparent 60%);
+  background-attachment:fixed;
+}
+/* noise overlay for paper feel */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;z-index:1;
+  opacity:0.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 0.08 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  mix-blend-mode:multiply;
+}
+
+/* ---------- TOP PROGRESS ---------- */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(246,241,231,0.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1400px;margin:0 auto;
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;font-style:italic;
+  font-size:1.15rem;
+  letter-spacing:0.02em;
+  color:var(--ink);
+  display:flex;align-items:center;gap:10px;
+}
+.brand-mark{
+  width:28px;height:28px;
+  border:1.5px solid var(--ink);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-family:"EB Garamond",serif;
+  font-size:0.82rem;font-weight:600;font-style:normal;
+  background:var(--paper-warm);
+}
+.progress-wrap{
+  flex:1;max-width:520px;
+  display:flex;align-items:center;gap:12px;
+}
+.progress-label{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  font-size:0.82rem;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.progress-track{
+  flex:1;height:3px;
+  background:rgba(10,26,47,0.12);
+  position:relative;border-radius:2px;overflow:hidden;
+}
+.progress-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:linear-gradient(90deg,var(--amber),var(--amber-soft));
+  transition:width 0.15s ease-out;
+}
+.progress-pct{
+  font-family:"EB Garamond",serif;
+  font-variant-numeric:tabular-nums;
+  font-size:0.88rem;color:var(--ink);min-width:40px;text-align:right;
+}
+.nav-toggle{
+  border:1px solid var(--ink);
+  background:transparent;color:var(--ink);
+  padding:6px 14px;
+  font-family:"Noto Sans TC",sans-serif;
+  font-size:0.82rem;letter-spacing:0.1em;
+  cursor:pointer;
+  transition:all 0.2s;
+  border-radius:2px;
+}
+.nav-toggle:hover{background:var(--ink);color:var(--paper);}
+
+/* ---------- SIDE NAV ---------- */
+.sidenav{
+  position:fixed;
+  top:70px;left:28px;
+  width:220px;
+  z-index:40;
+  font-family:"EB Garamond",serif;
+  font-size:0.9rem;
+}
+.sidenav ol{list-style:none;}
+.sidenav li{
+  padding:10px 0 10px 16px;
+  border-left:1px solid var(--line);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all 0.25s;
+  position:relative;
+}
+.sidenav li .num{
+  font-style:italic;font-variant-numeric:oldstyle-nums;
+  margin-right:8px;font-size:0.8rem;
+}
+.sidenav li:hover{color:var(--ink);border-left-color:var(--amber);}
+.sidenav li.active{
+  color:var(--ink);
+  border-left:2px solid var(--amber);
+  font-weight:500;
+}
+.sidenav li.active::before{
+  content:"";position:absolute;
+  left:-5px;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;background:var(--amber);
+  border-radius:50%;
+}
+@media (max-width:1180px){.sidenav{display:none;}}
+
+/* ---------- LAYOUT ---------- */
+main{
+  position:relative;z-index:2;
+  padding-top:70px;
+}
+.container{
+  max-width:820px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;align-items:center;
+  padding:80px 0 60px;
+  position:relative;
+}
+.hero-inner{max-width:820px;margin:0 auto;padding:0 28px;width:100%;}
+.hero-eyebrow{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  font-size:0.78rem;
+  color:var(--amber);
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:"";flex:0 1 40px;height:1px;background:var(--amber);
+}
+.hero-eyebrow::after{flex:1;}
+.hero h1{
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;
+  font-size:clamp(2.2rem,5.2vw,3.8rem);
+  line-height:1.15;
+  letter-spacing:-0.01em;
+  margin-bottom:28px;
+}
+.hero h1 em{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-weight:500;
+  color:var(--amber);
+}
+.hero-sub{
+  font-family:"EB Garamond",serif;
+  font-size:1.25rem;font-style:italic;
+  color:var(--muted);
+  margin-bottom:40px;
+  max-width:620px;
+  line-height:1.55;
+}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:32px;
+  padding-top:32px;
+  border-top:1px solid var(--line);
+  font-size:0.88rem;
+}
+.hero-meta div{display:flex;flex-direction:column;gap:4px;}
+.hero-meta dt{
+  font-family:"EB Garamond",serif;font-style:italic;
+  font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-meta dd{
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;color:var(--ink);
+  font-size:1rem;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-top:48px;
+  padding:14px 28px;
+  background:var(--ink);color:var(--paper);
+  text-decoration:none;
+  font-family:"Noto Sans TC",sans-serif;
+  font-size:0.92rem;letter-spacing:0.1em;
+  border-radius:2px;
+  transition:all 0.3s;
+}
+.hero-cta:hover{background:var(--amber);transform:translateY(-2px);}
+.hero-cta svg{width:16px;height:16px;}
+
+/* decorative seal on hero */
+.seal{
+  position:absolute;
+  right:4%;top:15%;
+  width:180px;height:180px;
+  opacity:0.18;
+  pointer-events:none;
+}
+@media (max-width:900px){.seal{width:120px;height:120px;right:2%;top:8%;opacity:0.12;}}
+
+/* ---------- SECTION ---------- */
+.section{
+  padding:100px 0;
+  position:relative;
+  scroll-margin-top:80px;
+}
+.section-alt{background:var(--paper-soft);}
+.section-header{
+  max-width:820px;margin:0 auto 56px;padding:0 28px;
+}
+.section-number{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;font-weight:500;
+  font-size:0.95rem;
+  color:var(--amber);
+  letter-spacing:0.15em;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-number .roman{
+  font-size:2.2rem;font-style:italic;
+  line-height:1;color:var(--ink);
+  font-variant-numeric:oldstyle-nums;
+}
+.section-number .minutes{
+  margin-left:auto;
+  font-size:0.78rem;
+  color:var(--muted);
+  padding:4px 10px;
+  border:1px solid var(--line);
+  border-radius:2px;
+  text-transform:uppercase;
+  letter-spacing:0.2em;
+}
+.section h2{
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;
+  font-size:clamp(1.9rem,4vw,2.8rem);
+  line-height:1.2;
+  letter-spacing:-0.01em;
+  margin-bottom:20px;
+}
+.section h2 em{
+  font-family:"Cormorant Garamond",serif;font-style:italic;
+  color:var(--amber);font-weight:500;
+}
+.section-lead{
+  font-family:"EB Garamond",serif;
+  font-size:1.2rem;font-style:italic;
+  color:var(--muted);line-height:1.6;
+  margin-bottom:12px;
+  max-width:680px;
+}
+
+/* body content */
+.content{max-width:820px;margin:0 auto;padding:0 28px;}
+.content h3{
+  font-family:"Noto Serif TC",serif;
+  font-weight:600;font-size:1.35rem;
+  margin:48px 0 16px;
+  color:var(--ink);
+  letter-spacing:-0.005em;
+}
+.content h3::before{
+  content:"§";
+  color:var(--amber);
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  margin-right:10px;
+  font-weight:400;
+}
+.content p{
+  font-size:1.02rem;
+  margin-bottom:18px;
+  color:var(--ink);
+}
+.content p b, .content p strong{
+  font-weight:600;
+  background:linear-gradient(to bottom,transparent 58%,rgba(232,201,135,0.55) 58%);
+  padding:0 2px;
+}
+
+/* ---------- STORY CARD (Section 1 opening) ---------- */
+.story{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  padding:40px 44px;
+  margin:40px 0;
+  position:relative;
+  box-shadow:6px 6px 0 var(--ink);
+}
+.story::before{
+  content:"CASE";
+  position:absolute;top:-12px;left:32px;
+  background:var(--ink);color:var(--paper);
+  padding:3px 14px;font-size:0.72rem;
+  letter-spacing:0.3em;
+  font-family:"EB Garamond",serif;
+}
+.story-title{
+  font-family:"Noto Serif TC",serif;
+  font-weight:600;font-size:1.1rem;
+  margin-bottom:16px;
+  color:var(--ink);
+}
+.story-body{font-size:0.98rem;line-height:1.85;}
+.story-dialog{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+  margin:24px 0;
+  padding:20px;
+  background:var(--paper);
+  border-left:3px solid var(--amber);
+}
+@media (max-width:680px){.story-dialog{grid-template-columns:1fr;}}
+.story-dialog .party{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  color:var(--amber);
+  font-size:0.85rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.story-dialog p{font-size:0.95rem;margin:0;}
+
+/* ---------- METAPHOR BOX ---------- */
+.metaphor{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:20px;
+  align-items:start;
+  background:linear-gradient(135deg,rgba(232,201,135,0.25),rgba(232,201,135,0.05));
+  border:1px solid var(--amber-pale);
+  padding:24px 28px;
+  margin:32px 0;
+  border-radius:3px;
+  position:relative;
+}
+.metaphor-icon{
+  font-size:2rem;
+  width:54px;height:54px;
+  display:grid;place-items:center;
+  background:var(--paper-warm);
+  border:1px solid var(--amber-pale);
+  border-radius:50%;
+  flex-shrink:0;
+}
+.metaphor-label{
+  font-family:"EB Garamond",serif;font-style:italic;
+  color:var(--amber);font-size:0.8rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:6px;
+  display:block;
+}
+.metaphor-text{font-size:1rem;line-height:1.7;color:var(--ink);}
+.metaphor-text b{font-weight:600;}
+
+/* ---------- ARTICLE CARDS (law article expandable) ---------- */
+.articles{
+  display:flex;flex-direction:column;gap:14px;
+  margin:32px 0;
+}
+.article-card{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  border-radius:3px;
+  overflow:hidden;
+  transition:all 0.25s;
+}
+.article-card:hover{border-color:var(--amber);}
+.article-head{
+  padding:18px 24px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:16px;
+  user-select:none;
+}
+.article-tag{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;font-weight:600;
+  color:var(--amber);
+  font-size:1.1rem;
+  white-space:nowrap;
+  min-width:78px;
+}
+.article-title{
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;
+  font-size:1rem;
+  flex:1;
+}
+.article-toggle{
+  width:24px;height:24px;
+  display:grid;place-items:center;
+  color:var(--muted);
+  transition:transform 0.3s;
+  flex-shrink:0;
+}
+.article-card.open .article-toggle{transform:rotate(180deg);color:var(--amber);}
+.article-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.45s ease;
+}
+.article-card.open .article-body{max-height:800px;}
+.article-body-inner{
+  padding:0 24px 22px;
+  display:grid;gap:14px;
+}
+.article-en{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  color:var(--muted);
+  font-size:0.95rem;
+  line-height:1.6;
+  padding:14px 18px;
+  background:var(--paper);
+  border-left:2px solid var(--amber);
+}
+.article-zh{
+  font-size:0.95rem;line-height:1.75;
+}
+.article-plain{
+  font-size:0.95rem;line-height:1.75;
+  color:var(--ink);
+  padding:12px 16px;
+  background:rgba(232,201,135,0.15);
+  border-radius:2px;
+}
+.article-plain::before{
+  content:"白話說：";
+  font-weight:700;color:var(--amber);
+  margin-right:6px;
+}
+
+/* ---------- QUIZ ---------- */
+.quiz{
+  margin:56px 0 20px;
+  padding:36px 40px;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:3px;
+  position:relative;
+  box-shadow:0 20px 60px -20px rgba(10,26,47,0.5);
+}
+.quiz::before{
+  content:"Q";
+  position:absolute;top:-18px;left:36px;
+  width:44px;height:44px;
+  background:var(--amber);
+  color:var(--paper);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.6rem;font-weight:600;
+}
+.quiz-label{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  color:var(--amber-pale);
+  font-size:0.82rem;letter-spacing:0.2em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+  margin-left:56px;
+}
+.quiz-question{
+  font-family:"Noto Serif TC",serif;
+  font-weight:500;
+  font-size:1.1rem;
+  line-height:1.6;
+  margin:0 0 24px 56px;
+  color:var(--paper);
+}
+@media (max-width:600px){
+  .quiz{padding:32px 24px;}
+  .quiz-label, .quiz-question{margin-left:0;}
+  .quiz::before{left:24px;top:-22px;}
+}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{
+  background:rgba(246,241,231,0.06);
+  border:1px solid rgba(246,241,231,0.25);
+  color:var(--paper);
+  padding:14px 20px;
+  text-align:left;
+  cursor:pointer;
+  font-family:"Noto Sans TC",sans-serif;
+  font-size:0.95rem;
+  border-radius:2px;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:14px;
+}
+.quiz-opt:hover:not(:disabled){
+  background:rgba(246,241,231,0.12);
+  border-color:var(--amber-pale);
+}
+.quiz-opt .letter{
+  font-family:"Cormorant Garamond",serif;font-style:italic;
+  color:var(--amber-pale);
+  font-size:1.1rem;font-weight:600;
+  min-width:20px;
+}
+.quiz-opt.correct{
+  background:rgba(44,95,45,0.35);
+  border-color:#6fa96f;
+}
+.quiz-opt.wrong{
+  background:rgba(142,42,42,0.4);
+  border-color:#d47070;
+  text-decoration:line-through;
+  opacity:0.75;
+}
+.quiz-opt:disabled{cursor:default;}
+.quiz-explain{
+  margin-top:22px;
+  padding:18px 22px;
+  background:rgba(246,241,231,0.08);
+  border-left:3px solid var(--amber);
+  font-size:0.94rem;
+  line-height:1.7;
+  display:none;
+  border-radius:2px;
+}
+.quiz-explain.show{display:block;animation:fadeUp 0.4s ease;}
+.quiz-explain b{color:var(--amber-pale);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ---------- SVG FIGURE ---------- */
+.figure{
+  margin:48px 0;
+  padding:32px 24px 24px;
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  border-radius:3px;
+}
+.figure-caption{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.9rem;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.figure-caption b{color:var(--ink);font-style:normal;margin-right:6px;}
+.figure svg{display:block;width:100%;max-width:100%;height:auto;}
+
+/* ---------- INCOTERMS ROW ---------- */
+.terms-row{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  margin:28px 0;
+}
+@media (max-width:580px){.terms-row{grid-template-columns:1fr;}}
+.term-card{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  padding:18px 20px;
+  border-radius:3px;
+}
+.term-card .tag{
+  display:inline-block;
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;font-style:italic;
+  color:var(--amber);
+  margin-right:8px;
+  font-size:1.1rem;
+}
+.term-card p{font-size:0.92rem;margin:8px 0 0;color:var(--ink);}
+
+/* ---------- MISCONCEPTION CARDS ---------- */
+.myth-grid{
+  display:flex;flex-direction:column;gap:24px;
+  margin:32px 0;
+}
+.myth{
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:24px;
+  align-items:start;
+  padding:28px;
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  border-radius:3px;
+  position:relative;
+  overflow:hidden;
+}
+.myth::before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--danger);
+}
+.myth-num{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:4.5rem;
+  font-weight:600;
+  line-height:0.9;
+  color:var(--amber-pale);
+  font-variant-numeric:oldstyle-nums;
+}
+.myth-wrong{
+  font-family:"Noto Serif TC",serif;
+  font-weight:600;
+  font-size:1.08rem;
+  color:var(--danger);
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:10px;
+}
+.myth-wrong::before{
+  content:"✗";
+  color:var(--danger);font-weight:700;
+}
+.myth-right{
+  font-family:"Noto Serif TC",serif;
+  font-weight:600;
+  font-size:1.02rem;
+  color:var(--success);
+  margin:14px 0 10px;
+  display:flex;align-items:flex-start;gap:10px;
+}
+.myth-right::before{
+  content:"✓";
+  color:var(--success);font-weight:700;flex-shrink:0;
+}
+.myth-explain{
+  font-size:0.95rem;line-height:1.7;
+  color:var(--ink);
+}
+@media (max-width:580px){
+  .myth{grid-template-columns:1fr;}
+  .myth-num{font-size:3.5rem;}
+}
+
+/* ---------- DIALOG BUBBLE (Section 3 negotiation metaphor) ---------- */
+.chat-demo{
+  background:var(--paper-warm);
+  border:1px solid var(--line);
+  padding:24px;
+  border-radius:3px;
+  margin:28px 0;
+}
+.chat-title{
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+  color:var(--amber);
+  font-size:0.85rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  text-align:center;
+  margin-bottom:20px;
+}
+.bubble{
+  max-width:75%;
+  padding:10px 16px;
+  border-radius:14px;
+  font-size:0.94rem;
+  margin-bottom:12px;
+  position:relative;
+  line-height:1.5;
+}
+.bubble .who{
+  font-family:"EB Garamond",serif;font-style:italic;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  margin-bottom:2px;
+  opacity:0.7;
+}
+.bubble .tag{
+  display:inline-block;
+  background:var(--amber);
+  color:var(--paper);
+  padding:2px 8px;
+  border-radius:10px;
+  font-size:0.72rem;
+  margin-top:4px;
+  letter-spacing:0.1em;
+  font-family:"EB Garamond",serif;
+  font-style:italic;
+}
+.bubble.left{
+  background:#e4dac2;
+  color:var(--ink);
+  margin-right:auto;
+  border-bottom-left-radius:3px;
+}
+.bubble.right{
+  background:var(--ink);
+  color:var(--paper);
+  margin-left:auto;
+  border-bottom-right-radius:3px;
+}
+.bubble.right .who{color:var(--amber-pale);}
+.bubble.right .tag{background:var(--amber-pale);color:var(--ink);}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  padding:60px 28px 40px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  margin-top:80px;
+  background:var(--ink);
+  color:var(--paper);
+  position:relative;z-index:2;
+}
+.footer-title{
+  font-family:"Cormorant Garamond",serif;
+  font-style:italic;
+  font-size:1.6rem;
+  margin-bottom:12px;
+}
+.footer p{font-size:0.88rem;opacity:0.7;max-width:640px;margin:0 auto 8px;}
+
+/* utility */
+.emoji{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;}
+
+/* back to top */
+.to-top{
+  position:fixed;bottom:24px;right:24px;
+  width:44px;height:44px;
+  background:var(--ink);color:var(--paper);
+  border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  cursor:pointer;z-index:30;
+  opacity:0;transition:opacity 0.3s;
+  border:none;
+}
+.to-top.show{display:flex;opacity:1;}
+.to-top:hover{background:var(--amber);}
+
+/* print */
+@media print{
+  .topbar,.sidenav,.to-top,.quiz{display:none;}
+  body{background:white;}
+  body::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <span>CISG&nbsp;·&nbsp;<em style="font-style:italic;color:var(--amber);">Vienna Sales Convention</em></span>
+    </div>
+    <div class="progress-wrap">
+      <span class="progress-label">Progress</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <button class="nav-toggle" id="navToggle">MENU</button>
+  </div>
+</header>
+
+<!-- ===== SIDE NAV ===== -->
+<nav class="sidenav" id="sidenav">
+  <ol>
+    <li data-target="sec1"><span class="num">I.</span>開場案例</li>
+    <li data-target="sec2"><span class="num">II.</span>公約與適用</li>
+    <li data-target="sec3"><span class="num">III.</span>契約成立</li>
+    <li data-target="sec4"><span class="num">IV.</span>雙方義務</li>
+    <li data-target="sec5"><span class="num">V.</span>違約與救濟</li>
+    <li data-target="sec6"><span class="num">VI.</span>實務提醒</li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <svg class="seal" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="1"/>
+    <circle cx="100" cy="100" r="75" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <text x="100" y="65" text-anchor="middle" font-family="EB Garamond" font-style="italic" font-size="9" fill="currentColor" letter-spacing="2">UNITED NATIONS</text>
+    <text x="100" y="108" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="28" fill="currentColor">CISG</text>
+    <text x="100" y="130" text-anchor="middle" font-family="EB Garamond" font-size="8" fill="currentColor" letter-spacing="2">VIENNA · 1980</text>
+    <path d="M 100 25 L 103 35 L 113 35 L 105 41 L 108 51 L 100 45 L 92 51 L 95 41 L 87 35 L 97 35 Z" fill="currentColor"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">A 45-Minute Lecture · 大學法商通識</div>
+    <h1>
+      當兩國買賣<br>
+      遇上<em>同一部法律</em>
+    </h1>
+    <p class="hero-sub">
+      United Nations Convention on Contracts for the International Sale of Goods —
+      聯合國國際貨物銷售合同公約，又稱《維也納公約》。
+      一部把全世界 97 個國家的商人拉到同一張談判桌上的法律。
+    </p>
+    <dl class="hero-meta">
+      <div><dt>講授時長</dt><dd>45 分鐘</dd></div>
+      <div><dt>分段</dt><dd>六個單元</dd></div>
+      <div><dt>互動測驗</dt><dd>六題情境</dd></div>
+      <div><dt>視覺圖解</dt><dd>三張流程</dd></div>
+    </dl>
+    <a href="#sec1" class="hero-cta">
+      開始上課
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===== SECTION 1 ===== -->
+<section class="section" id="sec1">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">I.</span> 開場案例 — Why CISG? <span class="minutes">5 min</span></div>
+    <h2>一份合約<em>兩套解讀</em></h2>
+    <p class="section-lead">台灣老王出口螺絲到德國 Hans。一個英文字、兩種法律、兩種結局。</p>
+  </div>
+
+  <div class="content">
+    <div class="story">
+      <div class="story-title">📦 老王與 Hans 的螺絲戰爭</div>
+      <div class="story-body">
+        <p>台南的老王做了三十年螺絲，今年接到德國客戶 Hans 的訂單：一批工業用螺絲，共 50 萬顆。合約用英文寫成，其中有一句：</p>
+        <blockquote style="margin:16px 0;padding:14px 20px;border-left:3px solid var(--amber);font-family:'EB Garamond',serif;font-style:italic;background:var(--paper);">
+          "The goods shall be free from defects and of merchantable quality."<br>
+          <span style="font-style:normal;color:var(--muted);font-size:0.9rem;">（商品應無瑕疵，且具商業品質。）</span>
+        </blockquote>
+        <p>貨到漢堡後，Hans 驗貨後開始吵架——</p>
+        <div class="story-dialog">
+          <div>
+            <div class="party">Hans · 德國</div>
+            <p>德國 DIN 工業標準要求抗拉強度 800 MPa，你的螺絲只有 750 MPa，不符合「merchantable quality」，我要求退貨全額退款！</p>
+          </div>
+          <div>
+            <div class="party">老王 · 台灣</div>
+            <p>我們用的是台灣 CNS 標準，出廠就是 750 MPa，這三十年在台灣賣都沒問題，哪來的瑕疵？合約沒寫要 DIN 啊！</p>
+          </div>
+        </div>
+        <p><b>兩邊都覺得自己有理。</b>台灣法官會說老王沒錯，德國法官會說 Hans 沒錯。那麼——到底誰贏？在哪裡告？用誰的法律？</p>
+      </div>
+    </div>
+
+    <div class="metaphor">
+      <div class="metaphor-icon">✈️</div>
+      <div>
+        <span class="metaphor-label">生活類比 · Analogy</span>
+        <p class="metaphor-text">
+          想像你從桃園飛去法蘭克福——<b>飛機同時在台灣法律管不到的空域、又進不去德國法律的領空</b>時，靠什麼規則飛？答案是<b>國際民航組織 (ICAO) 的共同航管規則</b>。國際貨物買賣也一樣：兩國法律各說各話時，我們需要一部「<b>貨物交易的共同航管規則</b>」——那就是 CISG。
+        </p>
+      </div>
+    </div>
+
+    <h3>CISG 解決了什麼問題？</h3>
+    <p>它提供了<b>一套事先約定好、全球通用的買賣規則</b>。當兩個締約國的商人交易時，CISG 會自動成為「共同語言」。老王與 Hans 的螺絲案中，若雙方都在締約國，就不用爭論用 CNS 或 DIN，而是直接依 CISG 第 35 條判斷「<em>goods fit for the purposes for which goods of the same description would ordinarily be used</em>」——通常用途是否符合。</p>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz" data-correct="1" data-explain="答案是 <b>B</b>。CISG 的核心價值不是讓誰吃虧誰佔便宜，而是<b>消除不確定性</b>：雙方在簽約前就能預知適用什麼規則、風險怎麼分配。讓國際貿易像裝了 GPS，而不是盲飛。">
+      <div class="quiz-label">情境選擇題 · Section I</div>
+      <p class="quiz-question">老王和 Hans 都覺得 CISG 是「對我比較不利的法律」。身為法律顧問，你會怎麼向他們解釋 CISG 的真正價值？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>CISG 其實偏袒買方，賣家要小心</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>CISG 提供共同規則，消除「用誰的法律」的不確定性</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>CISG 強制全球所有貿易都適用，沒得選</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>CISG 只是國際禮儀，不具法律效力</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2 ===== -->
+<section class="section section-alt" id="sec2">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">II.</span> 公約是什麼、什麼時候適用 <span class="minutes">8 min</span></div>
+    <h2>這部公約<em>管得到你嗎？</em></h2>
+    <p class="section-lead">不是每筆跨國交易都自動套用 CISG。三個條文決定它的管轄範圍。</p>
+  </div>
+
+  <div class="content">
+    <p>CISG 全名 <em>United Nations Convention on Contracts for the International Sale of Goods</em>，1980 年在維也納簽訂，目前<b>約 97 個締約國</b>，涵蓋全球約 80% 的貿易量。美國、中國、德國、日本、韓國、法國都是締約國。<b>台灣不是締約國</b>（基於政治現實無法加入），但這不代表台商遇不到 CISG——稍後會說明。</p>
+
+    <h3>三條關鍵條文</h3>
+
+    <div class="articles">
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 1</span>
+          <span class="article-title">適用條件：什麼樣的交易會被管？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">This Convention applies to contracts of sale of goods between parties whose places of business are in different States, when those States are Contracting States.</div>
+            <div class="article-zh">本公約適用於<b>營業所在不同國家</b>的當事人之間所訂立的<b>貨物銷售合同</b>，且這些國家都是<b>締約國</b>。</div>
+            <div class="article-plain">只要買賣雙方的公司登記在不同國家，而且這兩個國家都簽了 CISG，這筆生意就自動被 CISG 管。不需要合約寫「我們用 CISG」。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 2</span>
+          <span class="article-title">排除清單：哪些交易 CISG 不管？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">This Convention does not apply to sales: (a) of goods bought for personal, family or household use; (b) by auction; (c) on execution or otherwise by authority of law; (d) of stocks, shares, investment securities, negotiable instruments or money; (e) of ships, vessels, hovercraft or aircraft; (f) of electricity.</div>
+            <div class="article-zh">公約不適用於下列銷售：
+              <br>(a) 供個人、家庭或家用的消費品；
+              <br>(b) 拍賣；
+              <br>(c) 法院強制執行；
+              <br>(d) 股票、證券、票據、貨幣；
+              <br>(e) 船舶、氣墊船、航空器；
+              <br>(f) 電力。
+            </div>
+            <div class="article-plain">想像一個「VIP 貴賓通道」，但 CISG 說：<b>消費者、股民、船公司、電力公司，不好意思請走別的通道</b>。CISG 只服務 B2B 一般商品貿易。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 6</span>
+          <span class="article-title">契約自由：當事人可以拒絕適用嗎？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">The parties may exclude the application of this Convention or, subject to article 12, derogate from or vary the effect of any of its provisions.</div>
+            <div class="article-zh">當事人可以<b>排除本公約的適用</b>，或在第 12 條的規定下，變更其任何條款的效力。</div>
+            <div class="article-plain">CISG 是「<b>預設值</b>」，不是「<b>強制值</b>」。如果雙方在合約白紙黑字寫「本合同排除 CISG 適用，改用紐約州法」——那就排除掉了。但你必須「<b>明白寫出來</b>」，沒寫就是自動適用。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="metaphor">
+      <div class="metaphor-icon">📱</div>
+      <div>
+        <span class="metaphor-label">生活類比 · Analogy</span>
+        <p class="metaphor-text">
+          CISG 就像你新買的 iPhone 裡的<b>預設輸入法</b>——你不裝第三方 App，它就用自己的。但你如果要用倉頡、嘸蝦米，<b>你得自己去設定裡切換</b>。沒切換就是用預設。很多台商吃虧就是這樣：以為合約沒寫 CISG 就不適用，結果他在美國的客戶公司登記地加州是締約國、台灣簽的準據法是紐約州——紐約州是締約國——<b>CISG 自動生效，連反悔的機會都沒有</b>。
+        </p>
+      </div>
+    </div>
+
+    <!-- FIGURE 1 -->
+    <div class="figure">
+      <svg viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr1" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0A1A2F"/>
+          </marker>
+        </defs>
+        <!-- Q1 -->
+        <rect x="270" y="20" width="220" height="60" rx="30" fill="#0A1A2F"/>
+        <text x="380" y="47" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">雙方營業所</text>
+        <text x="380" y="67" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">是否在不同國家？</text>
+
+        <line x1="380" y1="80" x2="380" y2="120" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="395" y="105" fill="#B8651B" font-family="EB Garamond" font-style="italic" font-size="13">是</text>
+
+        <!-- Q2 -->
+        <rect x="270" y="125" width="220" height="60" rx="30" fill="#0A1A2F"/>
+        <text x="380" y="152" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">兩國是否都是</text>
+        <text x="380" y="172" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">CISG 締約國？</text>
+
+        <line x1="380" y1="185" x2="380" y2="225" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="395" y="210" fill="#B8651B" font-family="EB Garamond" font-style="italic" font-size="13">是</text>
+
+        <!-- Q3 -->
+        <rect x="240" y="230" width="280" height="60" rx="30" fill="#0A1A2F"/>
+        <text x="380" y="257" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">標的物是否屬 Art.2 排除範圍？</text>
+        <text x="380" y="277" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="12">（消費品／拍賣／股票／船舶…）</text>
+
+        <line x1="380" y1="290" x2="380" y2="330" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="395" y="315" fill="#B8651B" font-family="EB Garamond" font-style="italic" font-size="13">否</text>
+
+        <!-- Q4 -->
+        <rect x="260" y="335" width="240" height="60" rx="30" fill="#0A1A2F"/>
+        <text x="380" y="362" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">合約是否明確</text>
+        <text x="380" y="382" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">排除 CISG？(Art.6)</text>
+
+        <line x1="380" y1="395" x2="380" y2="435" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="395" y="420" fill="#B8651B" font-family="EB Garamond" font-style="italic" font-size="13">否</text>
+
+        <!-- Result -->
+        <rect x="240" y="440" width="280" height="60" rx="6" fill="#B8651B"/>
+        <text x="380" y="467" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="16" font-weight="600">✓ CISG 適用</text>
+        <text x="380" y="487" text-anchor="middle" fill="#F6F1E7" font-family="EB Garamond" font-style="italic" font-size="12">Convention Applies</text>
+
+        <!-- "No" branches to right -->
+        <line x1="490" y1="50" x2="610" y2="50" stroke="#8E2A2A" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="520" y="43" fill="#8E2A2A" font-family="EB Garamond" font-style="italic" font-size="13">否</text>
+        <rect x="610" y="30" width="130" height="40" rx="4" fill="none" stroke="#8E2A2A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="675" y="55" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="12">不適用 CISG</text>
+
+        <line x1="490" y1="155" x2="610" y2="155" stroke="#8E2A2A" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="520" y="148" fill="#8E2A2A" font-family="EB Garamond" font-style="italic" font-size="13">否</text>
+        <rect x="610" y="135" width="130" height="40" rx="4" fill="none" stroke="#8E2A2A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="675" y="153" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="11">依國際私法</text>
+        <text x="675" y="168" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="11">決定準據法</text>
+
+        <line x1="520" y1="260" x2="610" y2="260" stroke="#8E2A2A" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="540" y="253" fill="#8E2A2A" font-family="EB Garamond" font-style="italic" font-size="13">是</text>
+        <rect x="610" y="240" width="130" height="40" rx="4" fill="none" stroke="#8E2A2A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="675" y="265" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="12">不適用 CISG</text>
+
+        <line x1="500" y1="365" x2="610" y2="365" stroke="#8E2A2A" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="530" y="358" fill="#8E2A2A" font-family="EB Garamond" font-style="italic" font-size="13">是</text>
+        <rect x="610" y="345" width="130" height="40" rx="4" fill="none" stroke="#8E2A2A" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="675" y="363" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="11">適用合約約定</text>
+        <text x="675" y="378" text-anchor="middle" fill="#8E2A2A" font-family="Noto Sans TC" font-size="11">之準據法</text>
+
+        <!-- title -->
+        <text x="20" y="30" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="12">Figure 1</text>
+      </svg>
+      <div class="figure-caption"><b>圖 1.</b> CISG 適用判斷流程圖 — 四層檢驗，由上而下依序判斷。</div>
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz" data-correct="2" data-explain="答案是 <b>C</b>。關鍵在於<b>準據法 (governing law) 的選擇</b>。即使台灣不是締約國，一旦合約選定「紐約州法」為準據法，而紐約州（美國的一州）是締約國——依 Art. 1(1)(b)，CISG 仍可能透過當事人選擇締約國法律而被啟動（除非美國對該條提出保留，美國確實有保留，但各州法院仍可能透過合約條款納入 CISG）。簡言之：<b>台灣廠商絕不能假設「我在非締約國所以跟 CISG 無關」</b>。">
+      <div class="quiz-label">情境選擇題 · Section II</div>
+      <p class="quiz-question">以下哪一筆交易「一定適用」CISG？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>台灣公司賣螺絲給德國公司（合約未約定準據法）</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>美國消費者在 Amazon 上向德國賣家買一台咖啡機</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>中國公司賣鋼材給法國公司（合約未排除 CISG）</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>日本航空公司向法國 Airbus 購買客機</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 3 ===== -->
+<section class="section" id="sec3">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">III.</span> 契約如何成立 — Offer & Acceptance <span class="minutes">8 min</span></div>
+    <h2>一句話、一個點頭，<em>合約就長出來了</em></h2>
+    <p class="section-lead">要約、承諾、反要約——CISG 第 14 至 24 條把成立過程切得清清楚楚。</p>
+  </div>
+
+  <div class="content">
+    <div class="metaphor">
+      <div class="metaphor-icon">🛒</div>
+      <div>
+        <span class="metaphor-label">生活類比 · Analogy</span>
+        <p class="metaphor-text">
+          想像你在<b>蝦皮議價</b>——你看中一雙鞋，賣家標 1200 元；你問「1000 可以嗎？」；賣家說「1100 成交」；你按「確認購買」。這一來一回，就是 <b>Offer → Counter-offer → Counter-offer → Acceptance</b> 的完整流程。CISG 只是把夜市、蝦皮、菜市場發生幾萬次的這個場景，用法律語言寫下來。
+        </p>
+      </div>
+    </div>
+
+    <div class="chat-demo">
+      <div class="chat-title">— 解剖一次國際議價 —</div>
+      <div class="bubble left">
+        <div class="who">台灣賣家</div>
+        螺絲 50 萬顆，FOB 高雄 USD 15,000，6 月 30 日前交貨。
+        <div class="tag">Offer · 要約 (Art.14)</div>
+      </div>
+      <div class="bubble right">
+        <div class="who">德國買家</div>
+        可以，但我要 6 月 15 日前交貨。
+        <div class="tag">Counter-offer · 反要約 (Art.19)</div>
+      </div>
+      <div class="bubble left">
+        <div class="who">台灣賣家</div>
+        6 月 20 日前我保證出貨，USD 15,000 不變。
+        <div class="tag">Counter-offer · 反要約</div>
+      </div>
+      <div class="bubble right">
+        <div class="who">德國買家</div>
+        OK，我們成交。已下 PO。
+        <div class="tag">Acceptance · 承諾 (Art.18)</div>
+      </div>
+    </div>
+
+    <h3>三個關鍵概念</h3>
+
+    <div class="articles">
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 14</span>
+          <span class="article-title">要約必須夠「具體」</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">A proposal is sufficiently definite if it indicates the goods and expressly or implicitly fixes or makes provision for determining the quantity and the price.</div>
+            <div class="article-zh">要約必須<b>指明貨物</b>，並明示或默示地<b>確定或可確定數量和價格</b>。</div>
+            <div class="article-plain">要約的三大要素：<b>貨物、數量、價格</b>——少一個都不算完整要約。廣告、型錄、網站陳列通常不算要約，只是「要約之引誘 (invitation to treat)」，因為沒有特定買家。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 18</span>
+          <span class="article-title">承諾：同意的聲明或行為</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">A statement made by or other conduct of the offeree indicating assent to an offer is an acceptance. Silence or inactivity does not in itself amount to acceptance.</div>
+            <div class="article-zh">受要約人作出<b>聲明或其他行為</b>表示同意，即構成承諾。<b>緘默或不行動，本身不構成承諾</b>。</div>
+            <div class="article-plain">「你不回我，我就當你答應」<b>無效</b>。沉默 ≠ 同意。但若受要約人<b>開始出貨、開信用狀、匯款</b>，即使沒說話，也算「以行為承諾」。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 19</span>
+          <span class="article-title">鏡像原則：改一字就變反要約？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">A reply to an offer which purports to be an acceptance but contains additions, limitations or other modifications is a rejection of the offer and constitutes a counter-offer. However, a reply... which contains additional or different terms which do not materially alter the terms of the offer constitutes an acceptance...</div>
+            <div class="article-zh">對要約的答覆若含有<b>添加、限制或其他修改</b>，即為拒絕並構成反要約。但如果修改<b>未實質變更</b>要約條件，仍構成承諾。</div>
+            <div class="article-plain">CISG 採「<b>軟性鏡像原則</b>」。實質變更（<b>價格、付款、數量、品質、交付、責任、爭議解決</b>）= 反要約；非實質變更（包裝顏色、運送細節）= 仍是承諾。「價格、付款、品質」這三項改動，百分之百算反要約。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz" data-correct="2" data-explain="答案是 <b>C</b>。老王回覆中<b>改了價格（15000 → 15500）</b>——價格是 Art. 19(3) 明列的「實質變更」項目，所以這不是承諾，而是<b>新的反要約</b>。現在 Hans 可以接受、拒絕或再反要約，老王並未因此鎖定合約。這也提醒我們：<b>在國際交易中，千萬不要隨口「基本上同意、但…」——這在法律上等於拒絕原要約</b>。">
+      <div class="quiz-label">情境選擇題 · Section III</div>
+      <p class="quiz-question">德國 Hans 向老王發出要約：「螺絲 50 萬顆，USD 15,000，FOB 高雄。」老王回覆：「OK 成交，但價格 USD 15,500，其他不變。」此時契約的狀態是？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>契約已成立，價格 USD 15,000</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>契約已成立，價格 USD 15,500</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>契約尚未成立，老王的回覆是反要約</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>契約已成立，價格由法院決定</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 4 ===== -->
+<section class="section section-alt" id="sec4">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">IV.</span> 買賣雙方的義務與風險移轉 <span class="minutes">10 min</span></div>
+    <h2>誰做什麼，<em>什麼時候風險換手？</em></h2>
+    <p class="section-lead">賣方交貨、買方付款、風險移轉——三件事，三個時間點。</p>
+  </div>
+
+  <div class="content">
+    <h3>賣方的三大義務 (Art. 30–44)</h3>
+    <p>CISG 第 30 條一句話把賣方責任講完：<em>「deliver the goods, hand over any documents, and transfer the property in the goods」</em>——<b>交貨、交文件、移轉所有權</b>。但其中最常吵架的是「<b>符合性 (conformity) </b>」。</p>
+
+    <div class="articles">
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 35</span>
+          <span class="article-title">商品符合性：什麼叫「沒瑕疵」？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">The seller must deliver goods which are of the quantity, quality and description required by the contract... goods do not conform with the contract unless they: (a) are fit for the purposes for which goods of the same description would ordinarily be used; (b) are fit for any particular purpose made known to the seller...</div>
+            <div class="article-zh">賣方必須交付<b>數量、品質、規格符合合約</b>的貨物。若無特約，貨物須：(a) 符合同類貨物的<b>通常用途</b>；(b) 符合賣方知悉的<b>特定用途</b>；(c) 符合樣品品質；(d) 用通用或適當方式包裝。</div>
+            <div class="article-plain">四層檢驗：合約怎麼寫就怎麼算 → 沒寫就看「同類商品一般用途」→ 如果買家有特別告訴你用途，要符合那個用途 → 按樣品、按正常包裝。老王與 Hans 的爭議，就是卡在 (a) 與 (b) 之間。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 39</span>
+          <span class="article-title">買方的通知義務：發現瑕疵要「即時」</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">The buyer loses the right to rely on a lack of conformity of the goods if he does not give notice to the seller... within a reasonable time after he has discovered it or ought to have discovered it. In any event, the buyer loses the right to rely on a lack of conformity of the goods if he does not give the seller notice thereof at the latest within a period of two years from the date on which the goods were actually handed over to the buyer.</div>
+            <div class="article-zh">買方若未於發現或應發現瑕疵後<b>合理期間內</b>通知賣方，即喪失主張權利。最長<b>自交貨起兩年內</b>必須通知。</div>
+            <div class="article-plain">這是台商最常踩的地雷——<b>驗貨不及時、通知拖延，權利就沒了</b>。國際案例常用「幾週到一個月」為「合理期間」標準。別以為發現後可以慢慢蒐證——CISG 不等你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>買方的兩大義務 (Art. 53–65)</h3>
+    <p>買方的責任很簡單：<b>付錢 (Art. 53) 、收貨 (Art. 60) </b>。但別忘了 Art. 38——買方有<b>及時檢驗義務</b>，配合上面的 Art. 39，形成「<b>驗貨 → 通知</b>」的雙重時限。</p>
+
+    <h3>風險什麼時候從賣方移到買方？(Art. 66–70)</h3>
+    <p>這是最實際也最容易吵架的問題。CISG 原則上採「<b>交付主義</b>」——貨物交給第一個承運人時，風險就從賣方移到買方。但實務上，雙方通常會用 <b>Incoterms</b>（國貿條規，國際商會 ICC 制定）來更精確地切分。</p>
+
+    <div class="terms-row">
+      <div class="term-card">
+        <span class="tag">FOB</span><b>Free On Board</b>
+        <p>貨物<b>越過船舷</b>的那一刻，風險從賣方移到買方。出口港裝船前的風險，賣方扛；裝船後的海運風險，買方扛。</p>
+      </div>
+      <div class="term-card">
+        <span class="tag">CIF</span><b>Cost, Insurance, Freight</b>
+        <p>賣方付運費和保險，但<b>風險移轉時點仍是裝船時</b>。這是重點：CIF 下「運費賣方付」不等於「風險也是賣方扛」。</p>
+      </div>
+    </div>
+
+    <!-- FIGURE 2: Risk transfer -->
+    <div class="figure">
+      <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
+        <!-- ocean -->
+        <rect x="0" y="180" width="760" height="70" fill="#0A1A2F" opacity="0.08"/>
+        <path d="M0 180 Q 40 175 80 180 T 160 180 T 240 180 T 320 180 T 400 180 T 480 180 T 560 180 T 640 180 T 720 180 T 760 180" fill="none" stroke="#0A1A2F" stroke-width="1" opacity="0.3"/>
+
+        <!-- export port (Taiwan side) -->
+        <rect x="30" y="160" width="130" height="90" fill="#E8C987" opacity="0.4"/>
+        <rect x="50" y="190" width="30" height="40" fill="#6B5E4B"/>
+        <rect x="100" y="200" width="40" height="30" fill="#6B5E4B"/>
+        <text x="95" y="275" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="600">出口港 · 高雄</text>
+        <text x="95" y="292" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="11">Port of Shipment</text>
+
+        <!-- ship -->
+        <g transform="translate(320,155)">
+          <path d="M 0 50 L 20 50 L 30 70 L 110 70 L 120 50 L 140 50 L 135 78 L 5 78 Z" fill="#0A1A2F"/>
+          <rect x="40" y="30" width="60" height="22" fill="#0A1A2F"/>
+          <rect x="55" y="10" width="10" height="22" fill="#B8651B"/>
+          <circle cx="60" cy="14" r="3" fill="#F6F1E7"/>
+        </g>
+
+        <!-- import port (Germany side) -->
+        <rect x="600" y="160" width="130" height="90" fill="#E8C987" opacity="0.4"/>
+        <rect x="620" y="200" width="30" height="30" fill="#6B5E4B"/>
+        <rect x="670" y="180" width="40" height="50" fill="#6B5E4B"/>
+        <text x="665" y="275" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="600">進口港 · 漢堡</text>
+        <text x="665" y="292" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="11">Port of Destination</text>
+
+        <!-- risk transfer line: at the ship's rail -->
+        <line x1="320" y1="40" x2="320" y2="250" stroke="#B8651B" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="320" cy="30" r="18" fill="#B8651B"/>
+        <text x="320" y="36" text-anchor="middle" fill="#F6F1E7" font-family="EB Garamond" font-style="italic" font-size="14" font-weight="600">!</text>
+
+        <text x="320" y="14" text-anchor="middle" fill="#B8651B" font-family="Noto Serif TC" font-size="13" font-weight="600">風險移轉點</text>
+
+        <!-- seller zone -->
+        <rect x="10" y="100" width="310" height="30" rx="4" fill="#2C5F2D" opacity="0.85"/>
+        <text x="165" y="120" text-anchor="middle" fill="#F6F1E7" font-family="Noto Sans TC" font-size="13" font-weight="500">賣方承擔風險 · Seller's Risk</text>
+
+        <!-- buyer zone -->
+        <rect x="322" y="100" width="428" height="30" rx="4" fill="#8E2A2A" opacity="0.85"/>
+        <text x="536" y="120" text-anchor="middle" fill="#F6F1E7" font-family="Noto Sans TC" font-size="13" font-weight="500">買方承擔風險 · Buyer's Risk</text>
+
+        <!-- arrows for 'crossing the ship's rail' -->
+        <path d="M 300 160 Q 320 145 340 160" fill="none" stroke="#B8651B" stroke-width="2" marker-end="url(#arr2)"/>
+        <defs>
+          <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#B8651B"/>
+          </marker>
+        </defs>
+        <text x="320" y="155" text-anchor="middle" fill="#B8651B" font-family="EB Garamond" font-style="italic" font-size="11">貨物越過船舷</text>
+
+        <!-- bottom caption -->
+        <text x="380" y="330" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="13">
+          FOB 與 CIF 下，風險移轉時點皆為「貨物越過船舷」；差別在於運費與保險誰付。
+        </text>
+      </svg>
+      <div class="figure-caption"><b>圖 2.</b> 風險移轉時點圖 — FOB 與 CIF 的風險分界線（與 CISG Art. 67 一致）。</div>
+    </div>
+
+    <div class="metaphor">
+      <div class="metaphor-icon">🏃‍♂️</div>
+      <div>
+        <span class="metaphor-label">生活類比 · Analogy</span>
+        <p class="metaphor-text">
+          風險移轉就像<b>接力賽的交棒</b>——在交棒區內，兩人都碰到棒子；棒子掉了，兩人可能都有責任。但<b>一旦棒子離開前一棒的手</b>，掉了就是下一棒的事。CISG Art. 67 說的「交給第一個承運人」就是那個放手的瞬間。<b>FOB / CIF 約定的只是「哪一條線是交棒線」</b>，越過那條線，風險就換手。
+        </p>
+      </div>
+    </div>
+
+    <!-- QUIZ 4 -->
+    <div class="quiz" data-correct="1" data-explain="答案是 <b>B</b>。FOB 的風險移轉在<b>貨物越過船舷</b>（或依 Incoterms 2020 為「裝載至船上」）。貨櫃已裝上船 → 風險已從賣方老王移至買方 Hans。CIF 與 FOB 一樣，風險都在裝船時移轉——CIF 只是多了運費和保險由賣方付。颱風在海上造成的損失由買方承擔（但他有買保險可申請理賠）。選 A 是把「運費誰付」混淆成「風險誰承擔」；選 C 是 CIF 下的常見誤解。">
+      <div class="quiz-label">情境選擇題 · Section IV</div>
+      <p class="quiz-question">老王以 CIF 高雄—漢堡條件出貨。貨櫃已裝上船、船開出港後第三天遇到颱風，貨損 30%。誰承擔這個損失？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>老王（賣方）——因為運費是他付的</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>Hans（買方）——風險在裝船時已經移轉</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>老王（賣方）——CIF 條件下賣方負責到目的港</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>雙方各半——海上天災共同承擔</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 5 ===== -->
+<section class="section" id="sec5">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">V.</span> 違約與救濟 — 什麼時候可以翻桌 <span class="minutes">8 min</span></div>
+    <h2>不是每次違約<em>都能解除合約</em></h2>
+    <p class="section-lead">CISG 對「翻桌」設了很高的門檻——只有「根本違約」才能走最激烈的手段。</p>
+  </div>
+
+  <div class="content">
+    <div class="metaphor">
+      <div class="metaphor-icon">🍽️</div>
+      <div>
+        <span class="metaphor-label">生活類比 · Analogy</span>
+        <p class="metaphor-text">
+          你在餐廳點了一份主菜。結果——
+          <br>🍲 <b>湯有點鹹</b>（小瑕疵）→ 你能退整桌嗎？不行，但可以要求賠或換湯。
+          <br>🍝 <b>義大利麵端來是焦的</b>（根本違約）→ 你可以不吃、不付錢、走人。
+          <br>CISG 的違約救濟就是這個邏輯：<b>問題越嚴重，能用的武器越激烈</b>；小問題就小修，大問題才能翻桌。
+        </p>
+      </div>
+    </div>
+
+    <h3>核心概念：根本違約 (Fundamental Breach)</h3>
+
+    <div class="articles">
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 25</span>
+          <span class="article-title">什麼叫「根本違約」？</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">A breach of contract committed by one of the parties is fundamental if it results in such detriment to the other party as substantially to deprive him of what he is entitled to expect under the contract, unless the party in breach did not foresee and a reasonable person of the same kind in the same circumstances would not have foreseen such a result.</div>
+            <div class="article-zh">一方違約，若造成<b>對方實質上喪失合約所期待的利益</b>，除非違約方無法預見且同類合理人也無法預見，即構成根本違約。</div>
+            <div class="article-plain">兩個要件：<b>(1) 嚴重後果——對方拿不到原本要的東西</b>；<b>(2) 可預見性——違約方能想得到會這麼嚴重</b>。例如老王賣的是「用於風力發電機的特殊規格螺絲」，Hans 在合約寫明用途，結果老王交了普通螺絲——風電場用不了——根本違約。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 49 / 64</span>
+          <span class="article-title">宣告合約無效 (Avoidance)</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">The buyer may declare the contract avoided: (a) if the failure by the seller to perform any of his obligations amounts to a fundamental breach of contract; or (b) in case of non-delivery, if the seller does not deliver within the additional period of time fixed by the buyer...</div>
+            <div class="article-zh">買方可宣告合約無效的兩種情況：(a) 賣方違約達<b>根本違約</b>；(b) 不交貨時，賣方仍未於<b>買方所訂額外期間內</b>交付。</div>
+            <div class="article-plain">要「解除合約」只有兩條路：<b>根本違約、或催告後仍不履行 (Nachfrist 程序)</b>。這招最重，效果是合約消滅、互相退貨退款。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 74</span>
+          <span class="article-title">損害賠償的範圍</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">Damages for breach of contract... consist of a sum equal to the loss, including loss of profit, suffered by the other party as a consequence of the breach. Such damages may not exceed the loss which the party in breach foresaw or ought to have foreseen at the time of the conclusion of the contract...</div>
+            <div class="article-zh">損害賠償金額等於<b>實際損失加失去的利潤</b>，但以違約方在訂約時<b>可預見</b>的損失為上限。</div>
+            <div class="article-plain">「<b>可預見性 (foreseeability) </b>」是天花板。你賣咖啡機給人家開咖啡廳，機器壞導致咖啡廳停業三天——這個損失你能預見；但對方因此失去一個明星客戶、明星轉投資、血本無歸——這個鏈條太長，不賠。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-head">
+          <span class="article-tag">Art. 77</span>
+          <span class="article-title">減損義務 (Mitigation)</span>
+          <span class="article-toggle">▼</span>
+        </div>
+        <div class="article-body">
+          <div class="article-body-inner">
+            <div class="article-en">A party who relies on a breach of contract must take such measures as are reasonable in the circumstances to mitigate the loss, including loss of profit, resulting from the breach. If he fails to take such measures, the party in breach may claim a reduction in the damages...</div>
+            <div class="article-zh">受害方必須採取<b>合理措施減輕損失</b>，否則違約方可請求相應扣減賠償金額。</div>
+            <div class="article-plain"><b>你不能「躺著爛」再叫對方賠</b>。賣方不交貨？你要趕快去別處買替代品；買方不付款？你要趕快把貨轉賣給別人。你坐視不管損失擴大的部分，法院不會判給你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIGURE 3: Remedy decision tree -->
+    <div class="figure">
+      <svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0A1A2F"/>
+          </marker>
+        </defs>
+
+        <!-- Start -->
+        <rect x="280" y="20" width="200" height="50" rx="25" fill="#0A1A2F"/>
+        <text x="380" y="50" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">對方違約了</text>
+
+        <line x1="380" y1="70" x2="380" y2="105" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+        <!-- Decision 1: fundamental? -->
+        <rect x="250" y="110" width="260" height="60" rx="30" fill="#B8651B"/>
+        <text x="380" y="137" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="14" font-weight="500">是否為「根本違約」？</text>
+        <text x="380" y="157" text-anchor="middle" fill="#F6F1E7" font-family="EB Garamond" font-style="italic" font-size="12">Fundamental Breach · Art.25</text>
+
+        <!-- Yes path -->
+        <line x1="250" y1="140" x2="160" y2="200" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <text x="165" y="180" fill="#2C5F2D" font-family="EB Garamond" font-style="italic" font-size="13" font-weight="600">是</text>
+
+        <rect x="40" y="205" width="220" height="60" rx="4" fill="#2C5F2D"/>
+        <text x="150" y="232" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="13" font-weight="500">✓ 可宣告合約無效</text>
+        <text x="150" y="250" text-anchor="middle" fill="#F6F1E7" font-family="EB Garamond" font-style="italic" font-size="11">Avoidance · Art. 49, 64</text>
+
+        <!-- No path -->
+        <line x1="510" y1="140" x2="600" y2="200" stroke="#0A1A2F" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <text x="580" y="180" fill="#8E2A2A" font-family="EB Garamond" font-style="italic" font-size="13" font-weight="600">否</text>
+
+        <rect x="500" y="205" width="220" height="60" rx="4" fill="#8E2A2A"/>
+        <text x="610" y="232" text-anchor="middle" fill="#F6F1E7" font-family="Noto Serif TC" font-size="13" font-weight="500">✗ 不能解除合約</text>
+        <text x="610" y="250" text-anchor="middle" fill="#F6F1E7" font-family="EB Garamond" font-style="italic" font-size="11">改走其他救濟</text>
+
+        <!-- Branches for remedies -->
+        <line x1="380" y1="170" x2="380" y2="300" stroke="#0A1A2F" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+        <!-- All remedies available regardless -->
+        <rect x="260" y="305" width="240" height="36" rx="4" fill="#F6F1E7" stroke="#0A1A2F"/>
+        <text x="380" y="328" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="500">無論如何，都可以主張：</text>
+
+        <!-- Remedies row -->
+        <rect x="60" y="360" width="180" height="60" rx="4" fill="#F6F1E7" stroke="#B8651B" stroke-width="1.5"/>
+        <text x="150" y="385" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="600">損害賠償</text>
+        <text x="150" y="404" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="11">Damages · Art. 74</text>
+
+        <rect x="290" y="360" width="180" height="60" rx="4" fill="#F6F1E7" stroke="#B8651B" stroke-width="1.5"/>
+        <text x="380" y="385" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="600">請求履行</text>
+        <text x="380" y="404" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="11">Specific Performance</text>
+
+        <rect x="520" y="360" width="180" height="60" rx="4" fill="#F6F1E7" stroke="#B8651B" stroke-width="1.5"/>
+        <text x="610" y="385" text-anchor="middle" fill="#0A1A2F" font-family="Noto Serif TC" font-size="13" font-weight="600">減價</text>
+        <text x="610" y="404" text-anchor="middle" fill="#6B5E4B" font-family="EB Garamond" font-style="italic" font-size="11">Price Reduction · Art. 50</text>
+
+        <!-- Mitigation reminder -->
+        <rect x="180" y="460" width="400" height="60" rx="4" fill="#0A1A2F"/>
+        <text x="380" y="485" text-anchor="middle" fill="#E8C987" font-family="Noto Serif TC" font-size="13" font-weight="500">⚠ 別忘了：受害方必須採取合理措施減損</text>
+        <text x="380" y="505" text-anchor="middle" fill="#E8C987" font-family="EB Garamond" font-style="italic" font-size="12">Duty to Mitigate · Art. 77</text>
+      </svg>
+      <div class="figure-caption"><b>圖 3.</b> 違約救濟決策樹 — 根本違約才能翻桌，但損害賠償、請求履行、減價恆可主張。</div>
+    </div>
+
+    <!-- QUIZ 5 -->
+    <div class="quiz" data-correct="2" data-explain="答案是 <b>C</b>。台灣廠商正確作法是「<b>立刻去市場上採購替代品以履行對下游客戶的義務</b>」——這就是 Art. 77 的減損義務。若他不採購、放任下游客戶跑掉，那些「本可避免」的損失，德國供應商不用賠。之後他還是可以向德國供應商請求因違約產生的實際損失（差價、緊急採購費用等）。選 A「坐等」違反減損義務；選 B 立刻解除合約不見得可行（需根本違約或催告程序）；選 D 過度——必須先盡減損義務。">
+      <div class="quiz-label">情境選擇題 · Section V</div>
+      <p class="quiz-question">德國供應商延遲交貨，台灣廠商擔心自己下游客戶的訂單會跑掉。他應該怎麼做？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>坐等對方交貨，全部損失再一次求償</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>立刻通知解除合約，停損</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>立刻從其他供應商採購替代品，再向德國廠請求差價</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>不用管下游，把損失全推給德國供應商即可</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 6 ===== -->
+<section class="section section-alt" id="sec6">
+  <div class="section-header">
+    <div class="section-number"><span class="roman">VI.</span> 總結 — 台灣廠商最常犯的誤解 <span class="minutes">6 min</span></div>
+    <h2>Top 3 <em>Misconceptions</em></h2>
+    <p class="section-lead">台灣不是締約國，但 CISG 仍可能找上門——這三個誤解每年都在重演。</p>
+  </div>
+
+  <div class="content">
+    <div class="myth-grid">
+      <div class="myth">
+        <div class="myth-num">01</div>
+        <div>
+          <div class="myth-wrong">「台灣不是締約國，所以 CISG 管不到我。」</div>
+          <div class="myth-right">CISG 可能透過「準據法條款」間接適用於台商。</div>
+          <p class="myth-explain">
+            合約中若約定「準據法為德國法」、「適用美國紐約州法」，而德國或紐約皆為 CISG 締約國，則<b>依當地的國際私法規則，CISG 可能被納入適用</b>。許多台商看到合約的準據法寫「紐約州法」就放心，卻沒意識到 CISG 已被整包帶入。
+          </p>
+        </div>
+      </div>
+
+      <div class="myth">
+        <div class="myth-num">02</div>
+        <div>
+          <div class="myth-wrong">「合約沒寫 CISG，就不適用 CISG。」</div>
+          <div class="myth-right">CISG 是預設值；要排除必須「明文書寫」。</div>
+          <p class="myth-explain">
+            依 Art. 1，只要雙方營業所位於不同締約國、標的物非排除類，<b>CISG 自動生效</b>。若要排除，必須依 Art. 6 在合約寫清楚：「The parties hereby exclude the application of the United Nations Convention on Contracts for the International Sale of Goods.」——隨便寫「本合約依紐約州法」不一定等於排除，紐約州法的一部分就是 CISG。
+          </p>
+        </div>
+      </div>
+
+      <div class="myth">
+        <div class="myth-num">03</div>
+        <div>
+          <div class="myth-wrong">「瑕疵擔保、解約條件，跟我國民法、公司法一樣。」</div>
+          <div class="myth-right">CISG 的「根本違約」門檻高，且驗貨通知期極嚴。</div>
+          <p class="myth-explain">
+            台灣民法瑕疵擔保時效為<b>六個月</b>（民法第 365 條）；CISG 則要求<b>「合理期間」內通知，最長兩年</b> (Art. 39)。且實務上「合理期間」往往是<b>幾週</b>，不是幾個月。此外，要「翻桌解約」必須達根本違約門檻 (Art. 25)，比我國民法的標準更高——<b>小瑕疵只能求償或減價，不能解約</b>。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3>三個實務行動建議</h3>
+    <p><b>① 盤點你的合約。</b>拿出和非中國、非台灣客戶的所有跨國銷售合約，檢查準據法條款。</p>
+    <p><b>② 和法顧決定要不要 opt-out。</b>若你熟悉本國法、不熟 CISG，可考慮明文排除；若客戶多為德、美、中，CISG 的通用性反而有利。<b>但絕對不要沉默、留白。</b></p>
+    <p><b>③ 建立驗貨 SOP 與通知範本。</b>貨到後多久驗、多久發出不符合通知（notice of non-conformity），要有標準流程。證據留存（email、照片、檢驗報告）是法律戰的彈藥。</p>
+
+    <!-- QUIZ 6 -->
+    <div class="quiz" data-correct="3" data-explain="答案是 <b>D</b>——以上皆是。<b>CISG 不是敵人，是工具</b>。排除它、接受它、甚至主動選擇它，都是合法選項；最糟的是「不知道它存在」。每一個台灣出口商都應該在合約模板裡，對 CISG 做出<b>明確、有意識的選擇</b>。這堂課的核心就是這句話：<b>Know it, choose it, or exclude it — just don't ignore it.</b>">
+      <div class="quiz-label">情境選擇題 · Section VI</div>
+      <p class="quiz-question">作為台灣出口商的法律顧問，你會建議客戶怎麼處理 CISG？</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" data-i="0"><span class="letter">A.</span>所有跨國合約中明文排除 CISG，改用台灣法</button>
+        <button class="quiz-opt" data-i="1"><span class="letter">B.</span>所有跨國合約中明文接受 CISG，享受國際標準</button>
+        <button class="quiz-opt" data-i="2"><span class="letter">C.</span>不同客戶評估不同策略，並建立驗貨通知 SOP</button>
+        <button class="quiz-opt" data-i="3"><span class="letter">D.</span>以上皆有可能，視交易背景而定——關鍵是「有意識地選擇」</button>
+      </div>
+      <div class="quiz-explain"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-title">Know it, choose it, or exclude it — just don't ignore it.</div>
+  <p>CISG 聯合國國際貨物銷售合同公約 · 45 分鐘課程</p>
+  <p style="margin-top:14px;font-size:0.78rem;">本教材僅供教學使用，非法律意見。實際案件請諮詢合格律師。</p>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到頂端">↑</button>
+
+<script>
+/* ============ PROGRESS & NAV ============ */
+const sections = ['sec1','sec2','sec3','sec4','sec5','sec6'];
+const progressFill = document.getElementById('progressFill');
+const progressPct = document.getElementById('progressPct');
+const sidenavItems = document.querySelectorAll('.sidenav li');
+const toTopBtn = document.getElementById('toTop');
+
+function updateProgress(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+  progressFill.style.width = pct + '%';
+  progressPct.textContent = Math.round(pct) + '%';
+
+  // Active section detection
+  let current = '';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){
+      const rect = el.getBoundingClientRect();
+      if(rect.top <= 140 && rect.bottom >= 140) current = id;
+    }
+  });
+  sidenavItems.forEach(li=>{
+    li.classList.toggle('active', li.dataset.target === current);
+  });
+
+  toTopBtn.classList.toggle('show', scrollTop > 600);
+}
+window.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+/* ============ SIDE NAV CLICK ============ */
+sidenavItems.forEach(li=>{
+  li.addEventListener('click', ()=>{
+    const target = document.getElementById(li.dataset.target);
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* ============ MOBILE NAV TOGGLE ============ */
+const navToggle = document.getElementById('navToggle');
+const sidenav = document.getElementById('sidenav');
+navToggle.addEventListener('click', ()=>{
+  if(window.innerWidth <= 1180){
+    // On mobile, scroll to section list via a simple prompt or show a drawer
+    // simplest: just scroll to hero to show structure via main menu
+    const list = sections.map((id,i)=>{
+      const titles = ['I. 開場案例','II. 公約與適用','III. 契約成立','IV. 雙方義務','V. 違約與救濟','VI. 實務提醒'];
+      return (i+1)+'. '+titles[i];
+    }).join('\n');
+    const sel = prompt('跳至章節（輸入 1-6）：\n\n'+list);
+    const n = parseInt(sel);
+    if(n>=1 && n<=6){
+      document.getElementById('sec'+n).scrollIntoView({behavior:'smooth'});
+    }
+  }
+});
+
+/* ============ ARTICLE CARDS EXPAND ============ */
+document.querySelectorAll('.article-head').forEach(head=>{
+  head.addEventListener('click', ()=>{
+    const card = head.parentElement;
+    card.classList.toggle('open');
+  });
+});
+
+/* ============ QUIZ ============ */
+document.querySelectorAll('.quiz').forEach(quiz=>{
+  const correct = parseInt(quiz.dataset.correct);
+  const explain = quiz.dataset.explain;
+  const explainEl = quiz.querySelector('.quiz-explain');
+  const opts = quiz.querySelectorAll('.quiz-opt');
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      const i = parseInt(opt.dataset.i);
+      // disable all
+      opts.forEach(o=>o.disabled = true);
+      // mark wrong / right
+      opts.forEach(o=>{
+        const oi = parseInt(o.dataset.i);
+        if(oi === correct) o.classList.add('correct');
+        else if(oi === i) o.classList.add('wrong');
+      });
+      explainEl.innerHTML = explain;
+      explainEl.classList.add('show');
+    });
+  });
+});
+
+/* ============ TO TOP ============ */
+toTopBtn.addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+</script>
+</body>
+</html>
